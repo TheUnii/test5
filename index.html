@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Аудитор .env</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+
+        <h1>Аудитор .env конфигураций</h1>
+
+        <h3>Содержимое .env</h3>
+        <textarea id="envInput" placeholder="Введите содержимое .env файла"></textarea>
+
+        <div>
+            <button id="testButton">Вставить тестовый .env</button>
+            <button id="checkButton">Проверить конфиг</button>
+            <button id="generateButton">Сформировать .env.example</button>
+        </div>
+
+        <h3>Статистика</h3>
+        <div id="statistics">
+            Всего настроек: 0 |
+            Валидных: 0 |
+            С ошибками: 0 |
+            Синтаксических ошибок: 0
+        </div>
+
+        <h3>Результаты проверки</h3>
+
+        <select id="filter">
+            <option value="all">Все</option>
+            <option value="errors">Только ошибки</option>
+        </select>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>№ строки</th>
+                    <th>Ключ</th>
+                    <th>Значение</th>
+                    <th>Статус / Описание ошибки</th>
+                </tr>
+            </thead>
+            <tbody id="results"></tbody>
+        </table>
+
+        <h3>Безопасный .env.example</h3>
+        <pre id="output"></pre>
+
+        <button id="copyButton">Копировать</button>
+        <button id="downloadButton">Скачать .env.example</button>
+
+        <p id="message"></p>
+
+        <script src="app.js"></script>
+    </body>
+</html>
